@@ -33,6 +33,31 @@
               {{- end -}}
             {{- end -}}
           {{- end -}}
+          {{- if hugo.IsMultilingual }}
+            {{- $page := . -}}
+            {{- $languageLabel := (T "changeLanguage") | default "Change language" -}}
+            <nav
+              class="ltr:hx-ml-auto rtl:hx-mr-auto hx-flex hx-items-center hx-gap-2 hx-whitespace-nowrap"
+              aria-label="{{ $languageLabel }}"
+            >
+              {{- range $i, $lang := site.Languages }}
+                {{- if $i -}}
+                  <span class="hx-opacity-50" aria-hidden="true">|</span>
+                {{- end -}}
+                {{- if eq $lang.Lang $page.Lang -}}
+                  <span class="hx-font-semibold hx-text-gray-900 dark:hx-text-gray-100" lang="{{ $lang.Lang }}" aria-current="true">{{ $lang.LanguageName }}</span>
+                {{- else -}}
+                  {{- $translation := partial "utils/lang-link" (dict "lang" $lang.Lang "context" $page) -}}
+                  <a
+                    href="{{ $translation }}"
+                    hreflang="{{ $lang.Lang }}"
+                    lang="{{ $lang.Lang }}"
+                    class="hx-text-gray-500 hx-underline hx-underline-offset-2 hover:hx-text-gray-900 dark:hx-text-gray-400 dark:hover:hx-text-gray-50"
+                  >{{ $lang.LanguageName }}</a>
+                {{- end -}}
+              {{- end }}
+            </nav>
+          {{- end -}}
         </div>
         <div class="content">
           {{ .Content }}
